@@ -100,11 +100,11 @@ export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
                   <motion.span
                     layoutId="activeMobileServiceTab"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-cyan-400"
+                    className="absolute inset-0 rounded-xl bg-trishul-gradient"
                   />
                 )}
-                <TabIcon className="w-3.5 h-3.5 relative z-10" />
-                <span className="relative z-10">{tab.label}</span>
+                <TabIcon className={`w-3.5 h-3.5 relative z-10 ${isActive ? 'text-white' : ''}`} />
+                <span className={`relative z-10 ${isActive ? 'text-white' : ''}`}>{tab.label}</span>
               </button>
             );
           })}

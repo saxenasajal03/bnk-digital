@@ -306,7 +306,7 @@ export const ContactHub: React.FC<ContactHubProps> = ({ preselectedService = '' 
                         required
                         value={formData.name}
                         onChange={handleInputChange}
-                        placeholder="e.g. Rahul Sharma"
+                        placeholder="e.g. Aarav Verma"
                         className="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-bnk-cyan focus:ring-1 focus:ring-bnk-cyan transition-colors"
                       />
                     </div>
@@ -321,7 +321,7 @@ export const ContactHub: React.FC<ContactHubProps> = ({ preselectedService = '' 
                         required
                         value={formData.email}
                         onChange={handleInputChange}
-                        placeholder="rahul@example.com"
+                        placeholder="aarav@example.com"
                         className="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-bnk-cyan focus:ring-1 focus:ring-bnk-cyan transition-colors"
                       />
                     </div>

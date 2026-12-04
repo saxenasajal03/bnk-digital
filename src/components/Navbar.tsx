@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenCalcul
                 playSpiritualChime();
                 if (onOpenConsultation) onOpenConsultation();
               }}
-              className="px-5 py-2 rounded-xl text-xs font-heading font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition-all duration-200 active:scale-[0.98]"
+              className="px-5 py-2 rounded-xl text-xs font-heading font-bold text-white bg-trishul-gradient shadow-[0_6px_20px_-6px_rgba(0,229,255,0.4)] hover:shadow-[0_8px_24px_-4px_rgba(255,153,0,0.45)] transition-all duration-200 active:scale-[0.98]"
             >
               Contact Us
             </a>

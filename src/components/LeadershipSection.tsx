@@ -57,7 +57,7 @@ export const LeadershipSection: React.FC = () => {
     },
   ];
 
-  // 2. Core Team (3 Members)
+  // 2. Core Team (2 Members)
   const coreTeam: TeamMember[] = [
     {
       name: 'Antra Thakur',
@@ -66,14 +66,6 @@ export const LeadershipSection: React.FC = () => {
       image: getAssetPath('assets/team/antra_thakur.jpg'),
       neonBorder: 'border-cyan-400 shadow-[0_0_25px_rgba(0,242,254,0.45)]',
       tag: 'Digital Marketing Intern',
-    },
-    {
-      name: 'Kavyansh Daksh',
-      role: 'Video Editing Intern',
-      department: 'Viral Reels, Shorts, Motion Graphics & Visual Pacing',
-      image: getAssetPath('assets/team/kavyansh_daksh.jpg'),
-      neonBorder: 'border-pink-500 shadow-[0_0_25px_rgba(255,0,128,0.45)]',
-      tag: 'Video Editing Intern',
     },
     {
       name: 'Tista Maity',
@@ -92,7 +84,7 @@ export const LeadershipSection: React.FC = () => {
   ];
 
   return (
-    <section id="leadership" className="relative py-24 sm:py-32 bg-[#06080f] overflow-hidden border-t border-white/[0.06]">
+    <section id="leadership" className="relative py-24 sm:py-32 bg-[#03050c] overflow-hidden border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* ============================================================== */}
@@ -171,8 +163,8 @@ export const LeadershipSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 3 Core Team Cards in a responsive row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto mb-24">
+        {/* 2 Core Team Cards centered cleanly */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-2xl mx-auto mb-24">
           {coreTeam.map((member, idx) => (
             <motion.div
               key={member.name}

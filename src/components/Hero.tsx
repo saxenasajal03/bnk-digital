@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight, Flame, ShieldCheck, Compass } from 'lucide-react';
+import { ArrowRight, Flame, ShieldCheck } from 'lucide-react';
 import { playFuturisticClick, playSpiritualChime } from '../utils/sound';
 import { getAssetPath } from '../utils/assets';
 import { MobileHeroShowcase } from './MobileHeroShowcase';
@@ -37,29 +37,41 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
     y.set(0);
   };
 
+  const marqueeItems = [
+    'SOCIAL MEDIA MANAGEMENT',
+    'PAGE GROWTH & ENGAGEMENT',
+    'CONTENT CREATION',
+    'BRAND MARKETING',
+    'DIGITAL SOLUTIONS',
+    'POLITICAL STRATEGY',
+    'META ADS ROAS',
+    '4K REEL PRODUCTION',
+  ];
+
   return (
-    <section className="relative pt-28 sm:pt-36 pb-20 flex flex-col justify-center items-center overflow-hidden">
-      {/* Subtle Architectural Grid & Vignette (Unslop: no generic neon blobs) */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none -z-10" />
-      <div className="absolute inset-0 bg-radial-vignette pointer-events-none -z-10" />
+    <section className="relative pt-28 sm:pt-36 pb-20 flex flex-col justify-center items-center overflow-hidden bg-[#03050c]">
+      {/* Directional Logo-Matched Atmospheric Vignette (Cyan-Violet Left, Saffron-Gold Right) */}
+      <div className="absolute top-0 -left-32 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(0,229,255,0.12)_0%,rgba(124,58,237,0.06)_45%,transparent_72%)] pointer-events-none -z-10" />
+      <div className="absolute top-10 -right-32 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(255,153,0,0.11)_0%,rgba(255,31,122,0.06)_45%,transparent_72%)] pointer-events-none -z-10" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-70 pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         
         {/* Asymmetric Editorial 12-Column Hero Composition */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center mb-14">
           
-          {/* Left Column (7 cols): Editorial Headline, Positioning & Dual CTAs */}
+          {/* Left Column (7 cols): High-Impact Display Headline & Dual CTAs */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             
-            {/* Location & Positioning Eyebrow */}
+            {/* Tracked Brand Eyebrow matching logo */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-slate-300 text-xs font-medium tracking-wide mb-6"
+              className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-[#080c18] border border-white/10 text-slate-200 text-xs font-semibold tracking-[0.14em] uppercase mb-6"
             >
-              <Compass className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Lucknow, India • Digital Media &amp; Political Strategy</span>
+              <span className="w-2 h-2 rounded-full bg-trishul-gradient" />
+              <span>BNK Digital • Lucknow HQ</span>
             </motion.div>
 
             {/* Main Headline */}
@@ -67,38 +79,39 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.05 }}
-              className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] text-white tracking-[-0.03em] leading-[1.08]"
+              className="font-heading font-black text-4xl sm:text-5xl lg:text-[3.65rem] xl:text-[4.25rem] text-white tracking-[-0.03em] leading-[1.06]"
             >
-              Digital Strategy Built on{' '}
-              <span className="text-gradient-cyan-magenta">
-                Ethical Velocity.
+              Your Vision. <br className="hidden sm:block" />
+              Our Strategy.{' '}
+              <span className="text-gradient-trishul">
+                Real Growth.
               </span>
             </motion.h1>
 
-            {/* Subtitle with comfortable reading measure */}
+            {/* Subtitle */}
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12 }}
-              className="mt-5 text-base sm:text-lg text-slate-300/90 font-normal leading-relaxed max-w-xl"
+              className="mt-5 text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-xl"
             >
-              Your Vision. Our Strategy. Real Growth. We engineer high-retention 4K reels, precision Meta Ad funnels, and authoritative political &amp; brand narratives—with zero bots and transparent reporting.
+              Let&apos;s build your digital presence with high-velocity 4K reels, precision Meta Ad funnels, and authoritative political &amp; brand storytelling—zero bots, 100% organic accountability.
             </motion.p>
 
-            {/* Paired Primary + Secondary CTAs */}
+            {/* Paired Primary (Trishul Gradient) + Secondary CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18 }}
-              className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5"
+              className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4"
             >
               <a
                 href="#services"
                 onClick={() => playFuturisticClick()}
-                className="group inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-heading font-bold text-sm tracking-tight transition-all duration-200 active:scale-[0.98]"
+                className="group relative inline-flex items-center space-x-2.5 px-7 py-3.5 rounded-xl bg-trishul-gradient text-white font-heading font-bold text-sm tracking-wide shadow-[0_10px_30px_-8px_rgba(0,229,255,0.4)] hover:shadow-[0_14px_36px_-6px_rgba(255,153,0,0.45)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <span>Explore 8 Core Services</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </a>
 
               <a
@@ -107,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
                   playSpiritualChime();
                   if (onOpenConsultation) onOpenConsultation();
                 }}
-                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-white/25 text-white font-heading font-semibold text-sm tracking-tight transition-all duration-200 active:scale-[0.98]"
+                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-[#080c18] hover:bg-[#0e1426] border border-white/15 hover:border-amber-400/50 text-white font-heading font-semibold text-sm tracking-tight transition-all duration-200 active:scale-[0.98]"
               >
                 <span>Book Strategy Call</span>
               </a>
@@ -121,11 +134,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
               className="mt-10 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-3 text-xs text-slate-400"
             >
               <div className="flex items-center space-x-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-cyan-400" />
                 <span>100% Organic &amp; Bot-Free</span>
               </div>
               <div className="tabular-nums">
-                <span className="text-white font-bold">6.8x</span> Avg. Meta ROAS
+                <span className="text-amber-300 font-bold">6.8x</span> Avg. Meta ROAS
               </div>
               <div className="tabular-nums">
                 <span className="text-white font-bold">8</span> Specialized Verticals
@@ -133,7 +146,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
             </motion.div>
           </div>
 
-          {/* Right Column (5 cols): Sculptural 3D BNK Emblem */}
+          {/* Right Column (5 cols): Sculptural 3D BNK Trishul Emblem */}
           <div className="lg:col-span-5 flex justify-center items-center py-4">
             <motion.div
               ref={cardRef}
@@ -145,36 +158,58 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
                 rotateY,
                 transformStyle: 'preserve-3d',
               }}
-              className="relative w-64 sm:w-80 md:w-[22rem] aspect-square select-none cursor-grab active:cursor-grabbing"
+              className="relative w-72 sm:w-88 md:w-[24rem] aspect-square select-none cursor-grab active:cursor-grabbing"
             >
-              {/* Restrained Hairline Orbital Rings */}
-              <div className="absolute -inset-4 rounded-full border border-dashed border-white/15 animate-spin-slow pointer-events-none" />
+              {/* Dual-Tone Trishul Spectrum Orbital Ring */}
+              <div
+                className="absolute -inset-4 rounded-full p-[1.5px] opacity-75 animate-spin-slow pointer-events-none"
+                style={{
+                  background: 'conic-gradient(from 180deg, #00e5ff, #7c3aed, #ff1f7a, #ff9900, transparent 75%, #00e5ff)',
+                  WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                  WebkitMaskComposite: 'xor',
+                  maskComposite: 'exclude',
+                }}
+              />
               <div 
-                className="absolute -inset-9 rounded-full border border-cyan-400/15 pointer-events-none" 
-                style={{ animation: 'spin 36s linear infinite reverse' }} 
+                className="absolute -inset-8 rounded-full border border-dashed border-white/10 pointer-events-none" 
+                style={{ animation: 'spin 40s linear infinite reverse' }} 
               />
 
               {/* Central Emblem */}
               <div 
-                style={{ transform: 'translateZ(36px)' }}
-                className="w-full h-full rounded-full p-2.5 bg-gradient-to-b from-slate-900 to-[#06080f] border border-white/15 shadow-2xl flex items-center justify-center relative overflow-hidden"
+                style={{ transform: 'translateZ(40px)' }}
+                className="w-full h-full rounded-full p-2 bg-[#04060e] border border-white/15 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] flex items-center justify-center relative overflow-hidden"
               >
                 <img
                   src={getAssetPath('assets/bnk_emblem.png')}
-                  alt="BNK Digital Circular 3D Emblem"
-                  className="w-full h-full object-contain rounded-full trishul-glow hover:scale-[1.03] transition-transform duration-500"
+                  alt="BNK Digital Circular 3D Trishul Emblem"
+                  className="w-full h-full object-contain rounded-full hover:scale-[1.03] transition-transform duration-500"
                 />
               </div>
 
-              {/* Subtle Ground Reflection */}
+              {/* Dynamic Trishul Ground Reflection */}
               <div
-                className={`absolute -bottom-5 left-1/2 -translate-x-1/2 w-44 h-6 bg-cyan-400/20 rounded-full blur-xl pointer-events-none transition-all duration-300 ${
-                  isHovered ? 'opacity-90 scale-110' : 'opacity-50 scale-100'
+                className={`absolute -bottom-5 left-1/2 -translate-x-1/2 w-52 h-6 bg-trishul-gradient rounded-full blur-2xl pointer-events-none transition-all duration-300 ${
+                  isHovered ? 'opacity-50 scale-110' : 'opacity-25 scale-100'
                 }`}
               />
             </motion.div>
           </div>
 
+        </div>
+
+        {/* Logo Pillars Live Marquee Strip */}
+        <div className="w-full overflow-hidden border-y border-white/[0.08] bg-[#080c18]/70 py-3.5 mb-14 rounded-2xl">
+          <div className="animate-marquee flex items-center space-x-8">
+            {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+              <div key={idx} className="flex items-center space-x-8 shrink-0">
+                <span className="font-heading text-xs font-bold tracking-[0.18em] text-slate-300">
+                  {item}
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-trishul-gradient" />
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Mobile Hero Screens Showcase - Services in Action */}
@@ -190,9 +225,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full rounded-3xl p-6 sm:p-10 bg-[#0b101d]/90 border border-amber-500/20 shadow-2xl overflow-hidden"
+          className="relative w-full rounded-3xl p-6 sm:p-10 bg-[#080c18] border border-amber-500/25 shadow-2xl overflow-hidden"
         >
-          <div className="absolute right-0 top-0 w-96 h-full bg-gradient-to-l from-amber-500/[0.06] to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 via-amber-400 to-orange-500 opacity-80" />
+          <div className="absolute right-0 top-0 w-96 h-full bg-gradient-to-l from-amber-500/[0.07] to-transparent pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             
@@ -231,7 +267,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
 
             {/* Right Column: Portrait of Baba Neeb Karori & Kainchi Dham */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative rounded-2xl overflow-hidden border border-amber-500/25 shadow-xl max-w-sm w-full group">
+              <div className="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-xl max-w-sm w-full group">
                 <img
                   src={getAssetPath('assets/bnk_banner.png')}
                   alt="Baba Neeb Karori & Kainchi Dham Heritage"

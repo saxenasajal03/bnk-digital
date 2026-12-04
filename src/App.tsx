@@ -53,10 +53,10 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#06080f] text-slate-100 selection:bg-cyan-500/30 selection:text-white">
-        {/* Motion Scroll Progress Hairline */}
+      <div className="relative min-h-screen bg-[#03050c] text-slate-100 selection:bg-cyan-500/30 selection:text-white">
+        {/* Motion Scroll Progress Hairline (Logo Trishul Spectrum) */}
         <motion.div
-          className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 via-sky-400 to-amber-400 origin-left z-[60] pointer-events-none"
+          className="fixed top-0 left-0 right-0 h-[2px] bg-trishul-gradient origin-left z-[60] pointer-events-none"
           style={{ scaleX }}
         />
 

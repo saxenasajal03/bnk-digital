@@ -5,18 +5,20 @@
 @layer base {
   :root {
     color-scheme: dark;
-    /* UI/UX Pro Max: 3-Layer Design Token Architecture */
-    --bnk-bg: #06080f;
-    --bnk-surface: #0b101d;
-    --bnk-surface-elevated: #11182b;
+    /* Logo-Matched Trishul Spectrum Tokens: Cyan -> Violet -> Crimson -> Saffron Gold */
+    --bnk-bg: #03050c;
+    --bnk-surface: #080c18;
+    --bnk-surface-elevated: #0e1426;
     --bnk-border-subtle: rgba(255, 255, 255, 0.08);
-    --bnk-border-hover: rgba(255, 255, 255, 0.18);
+    --bnk-border-hover: rgba(255, 255, 255, 0.22);
     --bnk-text-primary: #f8fafc;
     --bnk-text-secondary: #cbd5e1;
     --bnk-text-muted: #94a3b8;
-    --bnk-accent-cyan: #22d3ee;
-    --bnk-accent-amber: #f59e0b;
-    --bnk-accent-rose: #ec4899;
+    --bnk-accent-cyan: #00e5ff;
+    --bnk-accent-violet: #7c3aed;
+    --bnk-accent-magenta: #ff1f7a;
+    --bnk-accent-amber: #ff9900;
+    --bnk-accent-gold: #ffd166;
   }
   
   html {
@@ -82,10 +84,72 @@
   font-variant-numeric: tabular-nums;
 }
 
-.text-gradient-cyan-magenta {
-  background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 55%, #f472b6 100%);
+.text-gradient-trishul {
+  background: linear-gradient(95deg, #00e5ff 0%, #6366f1 35%, #ff1f7a 68%, #ff9900 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan-magenta {
+  background: linear-gradient(95deg, #00e5ff 0%, #7c3aed 45%, #ff1f7a 75%, #ff9900 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-trishul-gradient {
+  background: linear-gradient(95deg, #00e5ff 0%, #7c3aed 40%, #ff1f7a 72%, #ff9900 100%);
+}
+
+/* Interactive Cursor Spotlight Card */
+.spotlight-card {
+  position: relative;
+  background: var(--bnk-surface);
+  border: 1px solid var(--bnk-border-subtle);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 229, 255, 0.12),
+    rgba(124, 58, 237, 0.06) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Marquee Ticker */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 .text-gradient-gold {
