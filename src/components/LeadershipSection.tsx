@@ -84,7 +84,7 @@ export const LeadershipSection: React.FC = () => {
   ];
 
   return (
-    <section id="leadership" className="relative py-24 sm:py-32 bg-[#03050c] overflow-hidden border-t border-white/[0.06]">
+    <section id="leadership" className="relative py-24 sm:py-32 bg-[#03050c]/70 backdrop-blur-[2px] overflow-hidden border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* ============================================================== */}

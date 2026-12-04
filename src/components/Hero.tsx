@@ -49,11 +49,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
   ];
 
   return (
-    <section className="relative pt-28 sm:pt-36 pb-20 flex flex-col justify-center items-center overflow-hidden bg-[#03050c]">
+    <section className="relative pt-28 sm:pt-36 pb-20 flex flex-col justify-center items-center overflow-hidden bg-transparent">
       {/* Directional Logo-Matched Atmospheric Vignette (Cyan-Violet Left, Saffron-Gold Right) */}
-      <div className="absolute top-0 -left-32 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(0,229,255,0.12)_0%,rgba(124,58,237,0.06)_45%,transparent_72%)] pointer-events-none -z-10" />
-      <div className="absolute top-10 -right-32 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(255,153,0,0.11)_0%,rgba(255,31,122,0.06)_45%,transparent_72%)] pointer-events-none -z-10" />
-      <div className="absolute inset-0 bg-grid-pattern opacity-70 pointer-events-none -z-10" />
+      <div className="absolute top-0 -left-32 w-[560px] h-[560px] bg-[radial-gradient(circle,rgba(0,229,255,0.16)_0%,rgba(124,58,237,0.08)_45%,transparent_72%)] pointer-events-none -z-10" />
+      <div className="absolute top-10 -right-32 w-[560px] h-[560px] bg-[radial-gradient(circle,rgba(255,153,0,0.15)_0%,rgba(255,31,122,0.08)_45%,transparent_72%)] pointer-events-none -z-10" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         
@@ -160,9 +160,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
               }}
               className="relative w-72 sm:w-88 md:w-[24rem] aspect-square select-none cursor-grab active:cursor-grabbing"
             >
+              {/* Luminous Logo-Matched Halo Behind Emblem */}
+              <div className="absolute -inset-6 rounded-full bg-[conic-gradient(from_180deg,rgba(0,229,255,0.22),rgba(124,58,237,0.18),rgba(255,31,122,0.18),rgba(255,153,0,0.22),rgba(0,229,255,0.22))] blur-2xl opacity-70 pointer-events-none" />
+
               {/* Dual-Tone Trishul Spectrum Orbital Ring */}
               <div
-                className="absolute -inset-4 rounded-full p-[1.5px] opacity-75 animate-spin-slow pointer-events-none"
+                className="absolute -inset-4 rounded-full p-[1.5px] opacity-85 animate-spin-slow pointer-events-none"
                 style={{
                   background: 'conic-gradient(from 180deg, #00e5ff, #7c3aed, #ff1f7a, #ff9900, transparent 75%, #00e5ff)',
                   WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
@@ -171,20 +174,32 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onOpenPosterModa
                 }}
               />
               <div 
-                className="absolute -inset-8 rounded-full border border-dashed border-white/10 pointer-events-none" 
+                className="absolute -inset-8 rounded-full border border-dashed border-white/15 pointer-events-none" 
                 style={{ animation: 'spin 40s linear infinite reverse' }} 
               />
 
               {/* Central Emblem */}
               <div 
                 style={{ transform: 'translateZ(40px)' }}
-                className="w-full h-full rounded-full p-2 bg-[#04060e] border border-white/15 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] flex items-center justify-center relative overflow-hidden"
+                className="w-full h-full rounded-full p-2 bg-[#04060e] border border-white/20 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95)] flex items-center justify-center relative overflow-hidden"
               >
                 <img
                   src={getAssetPath('assets/bnk_emblem.png')}
                   alt="BNK Digital Circular 3D Trishul Emblem"
                   className="w-full h-full object-contain rounded-full hover:scale-[1.03] transition-transform duration-500"
                 />
+              </div>
+
+              {/* Anchored Glass Impact Pill */}
+              <div
+                style={{ transform: 'translateZ(56px)' }}
+                className="hidden sm:flex items-center space-x-3 absolute -bottom-3 -right-2 px-4 py-2.5 rounded-2xl bg-[#080c18]/90 backdrop-blur-xl border border-white/15 shadow-2xl"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                <div className="text-[11px] leading-tight tabular-nums">
+                  <div className="font-heading font-bold text-white">6.8x Avg. ROAS</div>
+                  <div className="text-slate-400">5.2M+ Organic &amp; Ad Reach</div>
+                </div>
               </div>
 
               {/* Dynamic Trishul Ground Reflection */}

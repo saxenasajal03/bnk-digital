@@ -54,11 +54,13 @@ export const ROICalculator: React.FC<ROICalculatorProps> = ({ isOpen, onClose })
         <div className="absolute inset-0" onClick={onClose} />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.93, y: 20 }}
+          initial={{ opacity: 0, scale: 0.95, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.93, y: 20 }}
-          className="relative w-full max-w-2xl rounded-3xl p-6 sm:p-8 bg-[#090d1c] border-2 border-cyan-400 shadow-neon-cyan overflow-hidden z-10"
+          exit={{ opacity: 0, scale: 0.95, y: 14 }}
+          transition={{ duration: 0.22 }}
+          className="relative w-full max-w-2xl rounded-2xl p-6 sm:p-8 bg-[#080c18] border border-white/15 shadow-2xl overflow-hidden z-10"
         >
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-trishul-gradient" />
           {/* Close button */}
           <button
             onClick={() => {

@@ -155,7 +155,7 @@ export const Footer: React.FC = () => {
 
   return (
     <>
-      <footer id="contact" className="relative bg-[#03050c] pt-16 pb-10 text-slate-300 overflow-hidden">
+      <footer id="contact" className="relative bg-[#03050c]/85 backdrop-blur-md pt-16 pb-10 text-slate-300 overflow-hidden">
         {/* Top Trishul Spectrum Hairline */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-trishul-gradient opacity-80" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

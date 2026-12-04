@@ -231,7 +231,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
   };
 
   return (
-    <section id="services" className="relative py-24 sm:py-32 bg-[#03050c] overflow-hidden border-t border-white/[0.06]">
+    <section id="services" className="relative py-24 sm:py-32 bg-[#03050c]/60 backdrop-blur-[2px] overflow-hidden border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
@@ -277,6 +277,11 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                       <div className={`w-9 h-9 rounded-lg flex items-center justify-center border ${accent.icon}`}>
                         <LeftIcon className="w-4 h-4" />
                       </div>
+                      {(service.number === 3 || service.number === 5 || service.number === 6) && (
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                          Popular
+                        </span>
+                      )}
                     </div>
 
                     <div className="text-slate-500 group-hover:text-white transition-colors">
