@@ -1,19 +1,22 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Play, 
-  Heart, 
-  MessageCircle, 
-  Share2, 
-  TrendingUp, 
-  BarChart3, 
-  Sparkles, 
-  ShieldCheck, 
-  CheckCircle2, 
+import {
+  Play,
+  Heart,
+  MessageCircle,
+  Share2,
+  TrendingUp,
+  BarChart3,
+  Sparkles,
+  CheckCircle2,
   Smartphone,
   Award,
   ArrowRight,
-  Flame
+  Flame,
+  Film,
+  Landmark,
+  Palette,
+  Repeat2,
 } from 'lucide-react';
 import { playFuturisticClick } from '../utils/sound';
 import { getAssetPath } from '../utils/assets';
@@ -25,256 +28,256 @@ interface MobileHeroShowcaseProps {
   onOpenPosterModal?: () => void;
 }
 
-export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({ 
+export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
   onOpenConsultation,
-  onOpenPosterModal 
+  onOpenPosterModal,
 }) => {
   const [activeTab, setActiveTab] = useState<ServiceTab>('reels');
 
-  const tabs = [
-    { id: 'reels', label: '🎬 4K Reel Editing', color: 'border-pink-500 text-pink-300' },
-    { id: 'ads', label: '📈 Meta Ads & ROAS', color: 'border-cyan-400 text-cyan-300' },
-    { id: 'political', label: '🏛️ Political Media', color: 'border-amber-400 text-amber-300' },
-    { id: 'social', label: '📱 Social Growth', color: 'border-blue-400 text-blue-300' },
-    { id: 'graphics', label: '🎨 Graphic & Identity', color: 'border-purple-400 text-purple-300' },
+  const tabs: { id: ServiceTab; label: string; icon: React.ElementType }[] = [
+    { id: 'reels', label: '4K Reel Editing', icon: Film },
+    { id: 'ads', label: 'Meta Ads & ROAS', icon: TrendingUp },
+    { id: 'political', label: 'Political Media', icon: Landmark },
+    { id: 'social', label: 'Social Growth', icon: Share2 },
+    { id: 'graphics', label: 'Graphic & Identity', icon: Palette },
   ];
 
   return (
     <div className="w-full my-16 sm:my-24 relative">
-      {/* Background Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-r from-cyan-500/15 via-purple-600/15 to-pink-500/15 rounded-full blur-[140px] pointer-events-none -z-10" />
-
       {/* Section Sub-Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10 px-4">
+      <div className="text-center max-w-2xl mx-auto mb-10 px-4">
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-3 shadow-neon-cyan"
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45 }}
+          className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-cyan-300 text-xs font-medium tracking-wide mb-3"
         >
           <Smartphone className="w-3.5 h-3.5" />
           <span>Mobile-First Creative Engine</span>
         </motion.div>
 
-        <motion.h3 
-          initial={{ opacity: 0, y: 15 }}
+        <motion.h2
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-white tracking-tight"
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45, delay: 0.06 }}
+          className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight"
         >
-          Our Services in Action on <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-pink-500">Mobile Screens</span>
-        </motion.h3>
+          Our Services in Action on{' '}
+          <span className="text-gradient-cyan-magenta">Mobile Screens</span>
+        </motion.h2>
 
         <motion.p
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-xs sm:text-sm text-slate-400 mt-2"
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45, delay: 0.12 }}
+          className="text-sm text-slate-400 mt-2.5 leading-relaxed"
         >
-          Experience the high-retention 4K vertical formats, algorithmic pacing, and full-funnel ad architectures we engineer for our partners.
+          High-retention 4K vertical formats, algorithmic pacing, and conversion-focused ad funnels engineered for modern attention spans.
         </motion.p>
       </div>
 
-      {/* Interactive Service Switcher Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 px-4 max-w-4xl mx-auto">
-        {tabs.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => {
-                playFuturisticClick();
-                setActiveTab(tab.id as ServiceTab);
-              }}
-              className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all duration-300 flex items-center space-x-1.5 ${
-                isActive
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-neon-cyan scale-105 border border-cyan-300'
-                  : 'bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-white border border-white/10'
-              }`}
-            >
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+      {/* Motion Shared-Element Service Switcher */}
+      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-12 px-4 max-w-4xl mx-auto">
+        <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-[#0b101d] border border-white/10">
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const TabIcon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  playFuturisticClick();
+                  setActiveTab(tab.id);
+                }}
+                className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors duration-200 flex items-center space-x-1.5 ${
+                  isActive ? 'text-slate-950' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeMobileServiceTab"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-cyan-400"
+                  />
+                )}
+                <TabIcon className="w-3.5 h-3.5 relative z-10" />
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Triple / Focused Mobile Screen Stage */}
+      {/* Clean 3-Screen Device Stage */}
       <div className="relative max-w-5xl mx-auto px-4 flex items-center justify-center">
-        
-        {/* Floating Badge 1 (Top Left) */}
+        {/* Left Peripheral Mobile Screen (Desktop only) */}
         <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="hidden md:flex absolute top-12 left-4 lg:left-12 z-20 items-center space-x-2 px-3.5 py-2 rounded-2xl bg-black/80 backdrop-blur-md border border-cyan-400/40 text-cyan-300 text-xs font-semibold shadow-lg shadow-cyan-500/20"
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 0.55, x: 0 }}
+          whileHover={{ opacity: 0.9, y: -4 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          onClick={() => {
+            playFuturisticClick();
+            setActiveTab('reels');
+          }}
+          className="hidden lg:block absolute left-10 w-60 h-[470px] rounded-[38px] p-2 bg-[#11182b] border border-white/10 shadow-2xl -rotate-6 z-0 cursor-pointer transition-opacity"
         >
-          <Sparkles className="w-4 h-4 text-cyan-400" />
-          <span>4K Vertical Cinema Cuts</span>
-        </motion.div>
-
-        {/* Floating Badge 2 (Top Right) */}
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-          className="hidden md:flex absolute top-16 right-4 lg:right-12 z-20 items-center space-x-2 px-3.5 py-2 rounded-2xl bg-black/80 backdrop-blur-md border border-pink-500/40 text-pink-300 text-xs font-semibold shadow-lg shadow-pink-500/20"
-        >
-          <TrendingUp className="w-4 h-4 text-pink-400" />
-          <span>6.8x Average Meta ROAS</span>
-        </motion.div>
-
-        {/* Floating Badge 3 (Bottom Left) */}
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="hidden md:flex absolute bottom-12 left-8 lg:left-16 z-20 items-center space-x-2 px-3.5 py-2 rounded-2xl bg-black/80 backdrop-blur-md border border-amber-400/40 text-amber-300 text-xs font-semibold shadow-lg shadow-amber-500/20"
-        >
-          <Flame className="w-4 h-4 text-amber-400" />
-          <span>॥ जय बाबा नीब करोरी ॥</span>
-        </motion.div>
-
-        {/* Floating Badge 4 (Bottom Right) */}
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-          className="hidden md:flex absolute bottom-14 right-8 lg:right-16 z-20 items-center space-x-2 px-3.5 py-2 rounded-2xl bg-black/80 backdrop-blur-md border border-purple-500/40 text-purple-300 text-xs font-semibold shadow-lg shadow-purple-500/20"
-        >
-          <ShieldCheck className="w-4 h-4 text-purple-400" />
-          <span>100% Organic • Zero Bots</span>
-        </motion.div>
-
-        {/* Left Peripheral Mobile Screen (Tilted Perspective - Desktop only) */}
-        <motion.div
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          className="hidden lg:block absolute left-8 w-60 h-[480px] rounded-[40px] p-2.5 bg-gradient-to-b from-slate-700 to-slate-900 border-2 border-slate-600/40 shadow-2xl opacity-60 hover:opacity-100 transition-opacity -rotate-6 z-0"
-        >
-          <div className="w-full h-full rounded-[32px] bg-[#05070f] overflow-hidden flex flex-col p-3 border border-white/5 relative">
-            <div className="w-20 h-4 bg-black rounded-full mx-auto mb-2" />
-            <div className="text-[10px] text-cyan-400 font-bold mb-1">REEL FEED</div>
-            <div className="flex-1 rounded-2xl bg-gradient-to-br from-purple-900/40 via-slate-900 to-pink-950/40 p-3 flex flex-col justify-end relative overflow-hidden">
-              <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url(${getAssetPath('assets/bnk_banner.png')})` }} />
-              <div className="relative z-10 space-y-1">
-                <span className="px-2 py-0.5 rounded-full text-[8px] bg-pink-500/30 text-pink-300 font-bold">4K Reel Cut</span>
-                <p className="text-[10px] text-white font-bold leading-tight">National Campaign Narrative Cut</p>
-                <div className="flex items-center space-x-2 text-[9px] text-slate-400 pt-1">
-                  <span>❤️ 184K</span>
-                  <span>💬 9.2K</span>
-                  <span>🔄 41K</span>
+          <div className="w-full h-full rounded-[30px] bg-[#06080f] overflow-hidden flex flex-col p-3.5 border border-white/5 relative">
+            <div className="w-16 h-3.5 bg-black rounded-full mx-auto mb-3" />
+            <div className="text-[10px] text-cyan-400 font-semibold uppercase tracking-wider mb-1.5">
+              Reel Production
+            </div>
+            <div className="flex-1 rounded-2xl bg-slate-900/90 p-3.5 flex flex-col justify-end relative overflow-hidden border border-white/5">
+              <div
+                className="absolute inset-0 bg-cover bg-center opacity-30"
+                style={{ backgroundImage: `url(${getAssetPath('assets/bnk_banner.png')})` }}
+              />
+              <div className="relative z-10 space-y-1.5">
+                <span className="inline-block px-2 py-0.5 rounded-md text-[9px] bg-white/10 text-white font-semibold">
+                  4K Reel Cut
+                </span>
+                <p className="text-xs text-white font-semibold leading-snug">
+                  National Campaign Narrative Cut
+                </p>
+                <div className="flex items-center space-x-3 text-[10px] text-slate-300 tabular-nums pt-1">
+                  <span className="inline-flex items-center space-x-1">
+                    <Heart className="w-3 h-3 text-rose-400" />
+                    <span>184K</span>
+                  </span>
+                  <span className="inline-flex items-center space-x-1">
+                    <MessageCircle className="w-3 h-3 text-cyan-400" />
+                    <span>9.2K</span>
+                  </span>
+                  <span className="inline-flex items-center space-x-1">
+                    <Repeat2 className="w-3 h-3 text-emerald-400" />
+                    <span>41K</span>
+                  </span>
                 </div>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Right Peripheral Mobile Screen (Tilted Perspective - Desktop only) */}
+        {/* Right Peripheral Mobile Screen (Desktop only) */}
         <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-          className="hidden lg:block absolute right-8 w-60 h-[480px] rounded-[40px] p-2.5 bg-gradient-to-b from-slate-700 to-slate-900 border-2 border-slate-600/40 shadow-2xl opacity-60 hover:opacity-100 transition-opacity rotate-6 z-0"
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 0.55, x: 0 }}
+          whileHover={{ opacity: 0.9, y: -4 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          onClick={() => {
+            playFuturisticClick();
+            setActiveTab('ads');
+          }}
+          className="hidden lg:block absolute right-10 w-60 h-[470px] rounded-[38px] p-2 bg-[#11182b] border border-white/10 shadow-2xl rotate-6 z-0 cursor-pointer transition-opacity"
         >
-          <div className="w-full h-full rounded-[32px] bg-[#05070f] overflow-hidden flex flex-col p-3 border border-white/5 relative">
-            <div className="w-20 h-4 bg-black rounded-full mx-auto mb-2" />
-            <div className="text-[10px] text-pink-400 font-bold mb-1">META ADS CAMPAIGN</div>
-            <div className="flex-1 rounded-2xl bg-gradient-to-br from-cyan-950/40 via-slate-900 to-blue-950/40 p-3 flex flex-col justify-between">
-              <div className="space-y-1">
-                <span className="px-2 py-0.5 rounded-full text-[8px] bg-cyan-500/30 text-cyan-300 font-bold">Live Metric</span>
-                <div className="text-lg font-black text-white">6.8x ROAS</div>
-                <div className="text-[9px] text-emerald-400 font-semibold">+240% Reach Spike</div>
+          <div className="w-full h-full rounded-[30px] bg-[#06080f] overflow-hidden flex flex-col p-3.5 border border-white/5 relative">
+            <div className="w-16 h-3.5 bg-black rounded-full mx-auto mb-3" />
+            <div className="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider mb-1.5">
+              Meta Ads Analytics
+            </div>
+            <div className="flex-1 rounded-2xl bg-slate-900/80 p-3.5 flex flex-col justify-between border border-white/5">
+              <div className="space-y-1.5">
+                <span className="inline-block px-2 py-0.5 rounded-md text-[9px] bg-emerald-500/15 text-emerald-300 font-semibold">
+                  Verified Metric
+                </span>
+                <div className="text-2xl font-extrabold text-white tabular-nums">6.8x ROAS</div>
+                <div className="text-[11px] text-emerald-400 font-medium tabular-nums">
+                  +240% Reach Growth
+                </div>
               </div>
-              <div className="space-y-1.5 pt-4">
+              <div className="space-y-2 pt-4">
                 <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
                   <div className="h-full bg-cyan-400 w-3/4 rounded-full" />
                 </div>
-                <div className="flex justify-between text-[8px] text-slate-400">
-                  <span>Ad Spend: ₹35,000</span>
-                  <span>Revenue: ₹2.38L</span>
+                <div className="flex justify-between text-[10px] text-slate-400 tabular-nums">
+                  <span>Spend: ₹35,000</span>
+                  <span>Rev: ₹2.38L</span>
                 </div>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Primary Central Smartphone Mockup (Interactive Living Device) */}
+        {/* Primary Central Smartphone Mockup */}
         <motion.div
           key="primary-phone"
-          whileHover={{ scale: 1.02 }}
-          transition={{ duration: 0.3 }}
-          className="relative w-[300px] sm:w-[330px] md:w-[350px] aspect-[9/18.5] rounded-[46px] p-3 sm:p-3.5 bg-gradient-to-b from-slate-700 via-slate-800 to-black border-4 border-cyan-400/80 shadow-[0_0_50px_rgba(0,242,254,0.35)] z-10 overflow-hidden"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-[300px] sm:w-[330px] md:w-[348px] aspect-[9/18.5] rounded-[44px] p-3 bg-gradient-to-b from-slate-700/80 via-slate-900 to-black border border-white/20 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)] z-10 overflow-hidden"
         >
-          {/* Dynamic Island / Notch */}
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 w-28 h-5 bg-black rounded-full z-30 flex items-center justify-between px-3">
-            <div className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center">
-              <div className="w-1 h-1 rounded-full bg-blue-500/80" />
-            </div>
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          {/* Dynamic Island */}
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-4.5 bg-black rounded-full z-30 flex items-center justify-between px-2.5">
+            <div className="w-2 h-2 rounded-full bg-slate-900 border border-slate-700" />
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           </div>
 
-          {/* Phone Speaker & Status Header */}
-          <div className="absolute top-2.5 left-7 right-7 flex items-center justify-between text-[10px] text-slate-400 font-medium z-30 select-none">
+          {/* Status Bar */}
+          <div className="absolute top-2.5 left-7 right-7 flex items-center justify-between text-[10px] text-slate-400 font-medium z-30 select-none tabular-nums">
             <span>09:41</span>
-            <div className="flex items-center space-x-1 text-[9px]">
+            <div className="flex items-center space-x-1.5 text-[9px]">
               <span>5G</span>
-              <div className="w-4 h-2 rounded-sm border border-slate-400 p-0.5 flex items-center">
-                <div className="w-2.5 h-full bg-cyan-400 rounded-xs" />
+              <div className="w-4 h-2 rounded-sm border border-slate-500 p-[1px] flex items-center">
+                <div className="w-2.5 h-full bg-emerald-400 rounded-[1px]" />
               </div>
             </div>
           </div>
 
-          {/* Internal Screen Display with Animated Transitions */}
-          <div className="w-full h-full rounded-[36px] bg-[#070a14] overflow-hidden flex flex-col relative z-20 pt-8 pb-3 px-3.5 border border-white/10 select-none">
-            
+          {/* Internal Screen Display */}
+          <div className="w-full h-full rounded-[34px] bg-[#06080f] overflow-hidden flex flex-col relative z-20 pt-8 pb-3 px-3.5 border border-white/10 select-none">
             <AnimatePresence mode="wait">
               {/* Screen 1: 4K REEL & VIDEO EDITING */}
               {activeTab === 'reels' && (
                 <motion.div
                   key="screen-reels"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-purple-950/60 via-black to-slate-950 p-3"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22 }}
+                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-[#080c17] to-black p-3.5 border border-white/[0.06]"
                 >
-                  {/* Top Bar inside Screen */}
                   <div className="flex items-center justify-between z-10">
-                    <span className="font-heading font-black text-xs text-white tracking-wider flex items-center space-x-1">
-                      <Play className="w-3 h-3 text-pink-400 fill-pink-400" />
+                    <span className="font-heading font-bold text-xs text-white tracking-wide flex items-center space-x-1.5">
+                      <Play className="w-3 h-3 text-rose-400 fill-rose-400" />
                       <span>BNK REELS 4K</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/40">
+                    <span className="px-2 py-0.5 rounded-md text-[9px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
                       LIVE CUT
                     </span>
                   </div>
 
-                  {/* Center Playing Reel Mockup */}
-                  <div className="my-auto text-center space-y-2 relative">
-                    <div className="w-14 h-14 rounded-full bg-pink-500/20 border-2 border-pink-400 flex items-center justify-center mx-auto text-pink-400 shadow-[0_0_20px_rgba(255,0,128,0.5)]">
-                      <Play className="w-6 h-6 fill-pink-400 ml-0.5" />
+                  <div className="my-auto text-center space-y-2.5 relative">
+                    <div className="w-14 h-14 rounded-full bg-rose-500/15 border border-rose-400/50 flex items-center justify-center mx-auto text-rose-400">
+                      <Play className="w-6 h-6 fill-rose-400 ml-0.5" />
                     </div>
                     <div className="text-xs font-bold text-white">4K Dynamic Vertical Grade</div>
-                    <p className="text-[10px] text-slate-400 max-w-[200px] mx-auto leading-tight">
-                      Fast-paced sound sync, kinetic typography &amp; viral retention hooks
+                    <p className="text-[11px] text-slate-400 max-w-[210px] mx-auto leading-snug">
+                      Fast-paced sound sync, kinetic typography &amp; retention hooks
                     </p>
 
-                    {/* Animated Audio Waveform Bar */}
-                    <div className="flex items-center justify-center space-x-1 py-1">
-                      {[40, 70, 30, 90, 60, 100, 45, 80, 50, 75, 35].map((h, i) => (
-                        <div
+                    <div className="flex items-center justify-center space-x-1 h-8 pt-1">
+                      {[40, 70, 35, 90, 60, 100, 45, 80, 50, 75, 35].map((h, i) => (
+                        <motion.div
                           key={i}
-                          style={{ height: `${h}%` }}
-                          className="w-1 bg-gradient-to-t from-pink-500 to-cyan-400 rounded-full animate-pulse"
+                          animate={{ height: [`${Math.max(25, h - 25)}%`, `${h}%`, `${Math.max(25, h - 20)}%`] }}
+                          transition={{ duration: 1.2 + (i % 3) * 0.2, repeat: Infinity, ease: 'easeInOut' }}
+                          className="w-1 bg-gradient-to-t from-rose-500 to-cyan-400 rounded-full"
                         />
                       ))}
                     </div>
                   </div>
 
-                  {/* Bottom Reel Metrics & Caption */}
                   <div className="space-y-2 z-10">
-                    <div className="flex items-center justify-between text-[11px] text-slate-300 bg-black/60 backdrop-blur-md p-2 rounded-xl border border-white/10">
+                    <div className="flex items-center justify-between text-[11px] text-slate-300 bg-white/[0.04] p-2.5 rounded-xl border border-white/[0.08] tabular-nums">
                       <div className="flex items-center space-x-1.5">
-                        <Heart className="w-3.5 h-3.5 text-pink-400 fill-pink-400" />
-                        <span className="font-bold">248.5K</span>
+                        <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
+                        <span className="font-semibold">248.5K</span>
                       </div>
                       <div className="flex items-center space-x-1.5">
                         <MessageCircle className="w-3.5 h-3.5 text-cyan-400" />
@@ -286,9 +289,9 @@ export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
                       </div>
                     </div>
 
-                    <div className="text-[9px] text-slate-400 flex items-center justify-between">
-                      <span className="text-cyan-300 font-semibold">@bnkdigital • Lucknow HQ</span>
-                      <span className="text-amber-300 font-mono">136.1 Hz Audio</span>
+                    <div className="text-[10px] text-slate-400 flex items-center justify-between">
+                      <span className="text-cyan-300 font-medium">@bnkdigital • Lucknow</span>
+                      <span className="text-slate-400 font-mono">4K 60fps</span>
                     </div>
                   </div>
                 </motion.div>
@@ -298,50 +301,55 @@ export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
               {activeTab === 'ads' && (
                 <motion.div
                   key="screen-ads"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-cyan-950/60 via-slate-900 to-slate-950 p-3"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22 }}
+                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-[#080c17] to-black p-3.5 border border-white/[0.06]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-heading font-black text-xs text-white tracking-wider flex items-center space-x-1">
-                      <BarChart3 className="w-3 h-3 text-cyan-400" />
+                    <span className="font-heading font-bold text-xs text-white tracking-wide flex items-center space-x-1.5">
+                      <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
                       <span>META CAMPAIGN HQ</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    <span className="px-2 py-0.5 rounded-md text-[9px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 tabular-nums">
                       ROAS 6.8x
                     </span>
                   </div>
 
-                  {/* Ads Metrics Center */}
                   <div className="my-auto space-y-3">
-                    <div className="p-3 rounded-xl bg-black/60 border border-white/10 space-y-1">
-                      <div className="text-[10px] text-slate-400 uppercase font-semibold">Verified Campaign ROAS</div>
-                      <div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">
-                        6.84x Return
+                    <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] space-y-1">
+                      <div className="text-[10px] text-slate-400 uppercase font-semibold tracking-wider">
+                        Verified Campaign ROAS
                       </div>
-                      <div className="text-[10px] text-emerald-400 font-medium flex items-center space-x-1">
+                      <div className="text-3xl font-extrabold text-white tabular-nums">
+                        6.84x <span className="text-emerald-400 text-lg">Return</span>
+                      </div>
+                      <div className="text-[11px] text-emerald-400 font-medium flex items-center space-x-1 tabular-nums">
                         <TrendingUp className="w-3 h-3" />
-                        <span>Ad Spend ₹35K &rarr; Revenue ₹2.39L</span>
+                        <span>Spend ₹35K &rarr; Revenue ₹2.39L</span>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-center">
-                      <div className="p-2 rounded-xl bg-slate-900 border border-white/5">
-                        <div className="text-[9px] text-slate-500">Cost Per Lead</div>
-                        <div className="text-sm font-bold text-white">₹14.20</div>
+                    <div className="grid grid-cols-2 gap-2 text-center tabular-nums">
+                      <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                        <div className="text-[10px] text-slate-400">Cost Per Lead</div>
+                        <div className="text-sm font-bold text-white mt-0.5">₹14.20</div>
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-900 border border-white/5">
-                        <div className="text-[9px] text-slate-500">Impressions</div>
-                        <div className="text-sm font-bold text-cyan-300">1.48M</div>
+                      <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                        <div className="text-[10px] text-slate-400">Impressions</div>
+                        <div className="text-sm font-bold text-cyan-300 mt-0.5">1.48M</div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-2 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-center">
-                    <div className="text-[10px] text-cyan-300 font-bold">Targeted Lead Generation Funnel</div>
-                    <div className="text-[8px] text-slate-400">Optimized for Conversion &amp; Retargeting</div>
+                  <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-center">
+                    <div className="text-[11px] text-cyan-300 font-semibold">
+                      Targeted Lead Generation Funnel
+                    </div>
+                    <div className="text-[9px] text-slate-400">
+                      Optimized for Conversion &amp; Retargeting
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -350,48 +358,48 @@ export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
               {activeTab === 'political' && (
                 <motion.div
                   key="screen-political"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-amber-950/60 via-slate-900 to-slate-950 p-3"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22 }}
+                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-[#080c17] to-black p-3.5 border border-white/[0.06]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-heading font-black text-xs text-white tracking-wider flex items-center space-x-1">
-                      <Flame className="w-3 h-3 text-amber-400" />
-                      <span>POLITICAL WAR-ROOM</span>
+                    <span className="font-heading font-bold text-xs text-white tracking-wide flex items-center space-x-1.5">
+                      <Flame className="w-3.5 h-3.5 text-amber-400" />
+                      <span>POLITICAL DESK</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                      LEADERSHIP DESK
+                    <span className="px-2 py-0.5 rounded-md text-[9px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                      STRATEGY
                     </span>
                   </div>
 
-                  <div className="my-auto space-y-2 text-center">
-                    <div className="p-3 rounded-xl bg-black/60 border border-amber-500/30 space-y-1">
-                      <div className="text-[10px] text-amber-300 font-devanagari font-bold">
+                  <div className="my-auto space-y-2.5 text-center">
+                    <div className="p-3.5 rounded-xl bg-white/[0.04] border border-amber-500/25 space-y-1.5">
+                      <div className="text-[11px] text-amber-300 font-devanagari font-bold">
                         सोच डिजिटल... काम दमदार!
                       </div>
-                      <div className="text-lg font-black text-white leading-tight">
+                      <div className="text-base font-extrabold text-white leading-tight">
                         Constituency Narrative Architecture
                       </div>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[10px] text-slate-400 leading-snug">
                         Speech cuts, rally broadcasts &amp; voter sentiment shaping
                       </p>
                     </div>
 
-                    <div className="p-2 rounded-xl bg-slate-900/80 border border-white/5 flex items-center justify-between text-[10px]">
-                      <span className="text-slate-400">Sentiment Score:</span>
+                    <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between text-[11px] tabular-nums">
+                      <span className="text-slate-400">Sentiment Score</span>
                       <span className="text-emerald-400 font-bold">96.4% Positive</span>
                     </div>
 
-                    <div className="p-2 rounded-xl bg-slate-900/80 border border-white/5 flex items-center justify-between text-[10px]">
-                      <span className="text-slate-400">Constituency Reach:</span>
-                      <span className="text-cyan-300 font-bold">5.2 Million Voters</span>
+                    <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between text-[11px] tabular-nums">
+                      <span className="text-slate-400">Constituency Reach</span>
+                      <span className="text-cyan-300 font-bold">5.2M Voters</span>
                     </div>
                   </div>
 
-                  <div className="text-[9px] text-slate-400 text-center">
-                    Supervised by Prabal Sinha • Political Communications Head
+                  <div className="text-[10px] text-slate-400 text-center">
+                    Led by Prabal Sinha • Political Comms Head
                   </div>
                 </motion.div>
               )}
@@ -400,54 +408,52 @@ export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
               {activeTab === 'social' && (
                 <motion.div
                   key="screen-social"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-blue-950/60 via-slate-900 to-slate-950 p-3"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22 }}
+                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-[#080c17] to-black p-3.5 border border-white/[0.06]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-heading font-black text-xs text-white tracking-wider">
+                    <span className="font-heading font-bold text-xs text-white tracking-wide">
                       @bnkdigital
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/40 flex items-center space-x-1">
-                      <CheckCircle2 className="w-2.5 h-2.5 text-blue-400" />
+                    <span className="px-2 py-0.5 rounded-md text-[9px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 flex items-center space-x-1">
+                      <CheckCircle2 className="w-2.5 h-2.5 text-cyan-400" />
                       <span>Verified</span>
                     </span>
                   </div>
 
-                  {/* Instagram Grid Layout */}
-                  <div className="my-auto space-y-2">
-                    <div className="flex items-center justify-around text-center py-1">
+                  <div className="my-auto space-y-3">
+                    <div className="flex items-center justify-around text-center py-1 tabular-nums">
                       <div>
-                        <div className="text-sm font-black text-white">480+</div>
-                        <div className="text-[8px] text-slate-400">Creatives</div>
+                        <div className="text-sm font-extrabold text-white">480+</div>
+                        <div className="text-[9px] text-slate-400">Creatives</div>
                       </div>
                       <div>
-                        <div className="text-sm font-black text-cyan-300">125K</div>
-                        <div className="text-[8px] text-slate-400">Followers</div>
+                        <div className="text-sm font-extrabold text-cyan-300">125K</div>
+                        <div className="text-[9px] text-slate-400">Followers</div>
                       </div>
                       <div>
-                        <div className="text-sm font-black text-pink-400">8.4%</div>
-                        <div className="text-[8px] text-slate-400">Engagement</div>
+                        <div className="text-sm font-extrabold text-emerald-400">8.4%</div>
+                        <div className="text-[9px] text-slate-400">Engagement</div>
                       </div>
                     </div>
 
-                    {/* 6 Post Grid thumbnails */}
                     <div className="grid grid-cols-3 gap-1.5 pt-1">
                       {[1, 2, 3, 4, 5, 6].map((idx) => (
                         <div
                           key={idx}
-                          className="aspect-square rounded-lg bg-gradient-to-tr from-slate-800 to-cyan-950/60 border border-white/10 flex items-center justify-center text-[9px] font-bold text-slate-400 hover:text-white"
+                          className="aspect-square rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-[10px] font-medium text-slate-400 tabular-nums"
                         >
-                          Post {idx}
+                          0{idx}
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="p-2 rounded-xl bg-black/60 border border-white/5 text-[9px] text-slate-400 text-center">
-                    Daily Algorithm-Paced Scheduling &amp; Brand Curation
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-[10px] text-slate-400 text-center">
+                    Algorithm-Paced Scheduling &amp; Brand Curation
                   </div>
                 </motion.div>
               )}
@@ -456,55 +462,54 @@ export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
               {activeTab === 'graphics' && (
                 <motion.div
                   key="screen-graphics"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-purple-950/60 via-slate-900 to-slate-950 p-3"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22 }}
+                  className="flex-1 flex flex-col justify-between relative rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-[#080c17] to-black p-3.5 border border-white/[0.06]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-heading font-black text-xs text-white tracking-wider flex items-center space-x-1">
-                      <Sparkles className="w-3 h-3 text-purple-400" />
-                      <span>BRAND DESIGN SUITE</span>
+                    <span className="font-heading font-bold text-xs text-white tracking-wide flex items-center space-x-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>BRAND SUITE</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                    <span className="px-2 py-0.5 rounded-md text-[9px] font-semibold bg-white/10 text-slate-200 border border-white/15">
                       VECTOR 4K
                     </span>
                   </div>
 
-                  <div className="my-auto space-y-2 text-center">
-                    <div className="aspect-[4/3] rounded-xl bg-gradient-to-br from-pink-500/20 via-purple-600/30 to-cyan-500/20 border-2 border-dashed border-purple-400/40 flex flex-col items-center justify-center p-3 relative overflow-hidden">
-                      <div className="font-heading font-black text-sm text-white tracking-tight">
+                  <div className="my-auto space-y-3 text-center">
+                    <div className="aspect-[4/3] rounded-xl bg-white/[0.03] border border-dashed border-white/20 flex flex-col items-center justify-center p-3 relative overflow-hidden">
+                      <div className="font-heading font-extrabold text-sm text-white tracking-tight">
                         BNK DIGITAL
                       </div>
-                      <div className="text-[10px] text-cyan-300 font-devanagari mt-0.5">
+                      <div className="text-[11px] text-amber-300 font-devanagari mt-0.5">
                         सोच डिजिटल... काम दमदार!
                       </div>
-                      <span className="mt-2 px-2.5 py-0.5 rounded-full text-[8px] bg-black/70 text-purple-300 border border-purple-400/40">
-                        Brand Identity &amp; Typography
+                      <span className="mt-2.5 px-2.5 py-0.5 rounded-md text-[9px] bg-white/10 text-slate-200">
+                        Identity &amp; Typography
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-center space-x-2 pt-1">
-                      <div className="w-4 h-4 rounded-full bg-cyan-400 shadow-sm" />
-                      <div className="w-4 h-4 rounded-full bg-pink-500 shadow-sm" />
-                      <div className="w-4 h-4 rounded-full bg-amber-400 shadow-sm" />
-                      <div className="w-4 h-4 rounded-full bg-purple-600 shadow-sm" />
+                    <div className="flex items-center justify-center space-x-2.5 pt-1">
+                      <div className="w-4 h-4 rounded-full bg-cyan-400" />
+                      <div className="w-4 h-4 rounded-full bg-amber-400" />
+                      <div className="w-4 h-4 rounded-full bg-rose-500" />
+                      <div className="w-4 h-4 rounded-full bg-slate-200" />
                     </div>
                   </div>
 
-                  <div className="p-2 rounded-xl bg-black/60 border border-white/5 text-[9px] text-slate-400 text-center">
-                    High-Impact Visual Assets, Logo Blueprints &amp; Cards
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-[10px] text-slate-400 text-center">
+                    Visual Systems, Logo Blueprints &amp; Print Assets
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
 
             {/* Bottom Home Indicator Bar */}
-            <div className="w-24 h-1 bg-slate-600 rounded-full mx-auto mt-2" />
+            <div className="w-24 h-1 bg-slate-700 rounded-full mx-auto mt-2.5" />
           </div>
         </motion.div>
-
       </div>
 
       {/* CTAs */}
@@ -514,10 +519,10 @@ export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
             playFuturisticClick();
             if (onOpenPosterModal) onOpenPosterModal();
           }}
-          className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/10 hover:border-cyan-400/50 text-xs font-semibold transition-all duration-300 shadow-lg"
+          className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 text-xs font-semibold transition-all duration-200"
         >
           <Award className="w-3.5 h-3.5 text-cyan-400" />
-          <span>View Complete 8-Service Official Blueprint</span>
+          <span>View Complete 8-Service Blueprint</span>
         </button>
 
         {onOpenConsultation && (
@@ -526,7 +531,7 @@ export const MobileHeroShowcase: React.FC<MobileHeroShowcaseProps> = ({
               playFuturisticClick();
               onOpenConsultation();
             }}
-            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600/30 to-purple-600/30 hover:from-pink-600/50 hover:to-purple-600/50 text-pink-300 hover:text-white border border-pink-500/40 hover:border-pink-400 text-xs font-semibold transition-all duration-300 shadow-neon-pink"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 hover:text-white border border-cyan-400/35 text-xs font-semibold transition-all duration-200"
           >
             <span>Request Media Audit</span>
             <ArrowRight className="w-3.5 h-3.5" />

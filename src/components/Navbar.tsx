@@ -1,18 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  PhoneCall, 
-  Menu, 
-  X, 
-  Volume2, 
-  VolumeX, 
-  Flame, 
-  MessageCircle,
-  Sparkles
-} from 'lucide-react';
-import { playFuturisticClick, playSpiritualChime, toggleAmbientSound } from '../utils/sound';
+import React, { useState } from 'react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { Menu, X, Calculator } from 'lucide-react';
+import { playFuturisticClick, playSpiritualChime } from '../utils/sound';
 import { getAssetPath } from '../utils/assets';
-import { Calculator } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation?: () => void;
@@ -22,21 +12,11 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenCalculator }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [ambientOn, setAmbientOn] = useState(false);
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleAudioToggle = () => {
-    playFuturisticClick();
-    const newState = toggleAmbientSound();
-    setAmbientOn(newState);
-  };
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setIsScrolled(latest > 24);
+  });
 
   const navLinks = [
     { name: 'Services', href: '#services' },
@@ -49,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenCalcul
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'py-3 bg-[#05070f]/90 backdrop-blur-xl border-b border-white/10 shadow-2xl'
+          ? 'py-3 bg-[#06080f]/88 backdrop-blur-xl border-b border-white/[0.08] shadow-xl'
           : 'py-5 bg-transparent'
       }`}
     >
@@ -62,16 +42,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenCalcul
             onClick={() => playFuturisticClick()} 
             className="flex items-center space-x-3 group"
           >
-            <div className="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-bnk-cyan via-purple-600 to-bnk-magenta group-hover:shadow-neon-cyan transition-all duration-300">
+            <div className="relative w-10 h-10 rounded-full p-0.5 bg-white/10 border border-white/15 group-hover:border-cyan-400/60 transition-all duration-300">
               <img
                 src={getAssetPath('assets/bnk_emblem.png')}
                 alt="BNK Digital Logo"
-                className="w-full h-full object-cover rounded-full bg-bnk-bg"
+                className="w-full h-full object-cover rounded-full bg-[#06080f]"
               />
             </div>
 
             <div className="flex flex-col">
-              <span className="font-heading font-black text-xl tracking-wider text-white group-hover:text-bnk-cyan transition-colors">
+              <span className="font-heading font-extrabold text-lg tracking-wider text-white group-hover:text-cyan-300 transition-colors">
                 BNK <span className="text-gradient-cyan-magenta">DIGITAL</span>
               </span>
               <span className="text-[10px] text-slate-400 font-medium tracking-tight">
@@ -87,39 +67,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenCalcul
                 key={link.name}
                 href={link.href}
                 onClick={() => playFuturisticClick()}
-                className="text-sm font-semibold text-slate-300 hover:text-white transition-colors duration-200 relative group"
+                className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200 relative group"
               >
                 <span>{link.name}</span>
-                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-bnk-cyan to-bnk-magenta group-hover:w-full transition-all duration-300" />
+                <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-cyan-400 group-hover:w-full transition-all duration-200" />
               </a>
             ))}
           </nav>
 
-          {/* Right Action: Ambient Audio Toggle & Contact Us Button */}
-          <div className="hidden sm:flex items-center space-x-4">
-            <button
-              onClick={handleAudioToggle}
-              className={`p-2 rounded-full border transition-all ${
-                ambientOn
-                  ? 'border-bnk-cyan text-bnk-cyan bg-bnk-cyan/10 shadow-neon-cyan'
-                  : 'border-slate-800 text-slate-400 hover:text-white bg-slate-900/60'
-              }`}
-              title={ambientOn ? 'Mute Sacred Ambient Sound' : 'Play Sacred Ambient Sound'}
-              aria-label="Toggle Sound"
-            >
-              {ambientOn ? <Volume2 className="w-4 h-4 animate-pulse" /> : <VolumeX className="w-4 h-4" />}
-            </button>
-
+          {/* Right Actions */}
+          <div className="hidden sm:flex items-center space-x-3">
             {onOpenCalculator && (
               <button
                 onClick={() => {
                   playFuturisticClick();
                   onOpenCalculator();
                 }}
-                className="hidden lg:flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-300 transition-all"
+                className="hidden lg:flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] border border-white/10 text-slate-200 hover:bg-white/[0.08] hover:border-white/20 transition-all"
                 title="Open Growth & ROI Calculator"
               >
-                <Calculator className="w-3.5 h-3.5" />
+                <Calculator className="w-3.5 h-3.5 text-cyan-400" />
                 <span>ROI Calculator</span>
               </button>
             )}
@@ -130,32 +97,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenCalcul
                 playSpiritualChime();
                 if (onOpenConsultation) onOpenConsultation();
               }}
-              className="px-6 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-bnk-cyan via-purple-600 to-bnk-magenta p-[1px] hover:shadow-neon-cyan transition-all duration-300 hover:scale-105 active:scale-95"
+              className="px-5 py-2 rounded-xl text-xs font-heading font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition-all duration-200 active:scale-[0.98]"
             >
-              <div className="px-5 py-2 rounded-full bg-bnk-dark hover:bg-opacity-0 transition-colors">
-                Contact Us
-              </div>
+              Contact Us
             </a>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center space-x-2">
-            <button
-              onClick={handleAudioToggle}
-              className="p-2 rounded-full border border-slate-700 text-slate-400 bg-slate-900/60"
-              aria-label="Toggle Sound"
-            >
-              {ambientOn ? <Volume2 className="w-4 h-4 text-bnk-cyan" /> : <VolumeX className="w-4 h-4" />}
-            </button>
+          <div className="flex md:hidden items-center">
             <button
               onClick={() => {
                 playFuturisticClick();
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
-              className="p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200"
+              className="p-2 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200"
               aria-label="Open Mobile Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 
@@ -169,7 +127,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenCalcul
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass-panel border-b border-white/10 mt-3 px-6 py-6"
+            transition={{ duration: 0.2 }}
+            className="md:hidden glass-panel border-b border-white/10 mt-3 px-6 py-6 overflow-hidden"
           >
             <div className="flex flex-col space-y-4">
               {navLinks.map((link) => (
@@ -180,18 +139,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenCalcul
                     playFuturisticClick();
                     setMobileMenuOpen(false);
                   }}
-                  className="text-base font-semibold text-slate-200 hover:text-bnk-cyan"
+                  className="text-base font-medium text-slate-200 hover:text-cyan-300 transition-colors"
                 >
                   {link.name}
                 </a>
               ))}
+              {onOpenCalculator && (
+                <button
+                  onClick={() => {
+                    playFuturisticClick();
+                    setMobileMenuOpen(false);
+                    onOpenCalculator();
+                  }}
+                  className="text-left text-base font-medium text-cyan-300 hover:text-cyan-200"
+                >
+                  ROI Calculator
+                </button>
+              )}
               <a
                 href="#contact"
                 onClick={() => {
                   playSpiritualChime();
                   setMobileMenuOpen(false);
+                  if (onOpenConsultation) onOpenConsultation();
                 }}
-                className="w-full py-3 rounded-full bg-gradient-to-r from-bnk-cyan via-purple-600 to-bnk-magenta text-white font-bold text-center text-sm shadow-neon-cyan"
+                className="w-full py-3 rounded-xl bg-cyan-400 text-slate-950 font-heading font-bold text-center text-sm"
               >
                 Contact Us
               </a>

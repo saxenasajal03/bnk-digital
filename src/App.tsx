@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { ThreeCosmosCanvas } from './components/ThreeCosmosCanvas';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -26,6 +27,13 @@ export function App() {
     title: '',
   });
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   const handleOpenPosterModal = () => {
     playFuturisticClick();
     setModalConfig({
@@ -44,9 +52,16 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#05070f] text-slate-100 selection:bg-pink-500 selection:text-white">
-      {/* Dynamic Cosmic Antigravity Cursor Trail (Desktop) */}
-      <CosmicCursor />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#06080f] text-slate-100 selection:bg-cyan-500/30 selection:text-white">
+        {/* Motion Scroll Progress Hairline */}
+        <motion.div
+          className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 via-sky-400 to-amber-400 origin-left z-[60] pointer-events-none"
+          style={{ scaleX }}
+        />
+
+        {/* Dynamic Cosmic Antigravity Cursor Trail (Desktop) */}
+        <CosmicCursor />
 
       {/* 3D Cosmos Interactive Background Canvas (Fixed) */}
       <div className="fixed inset-0 z-0 pointer-events-none">
@@ -102,7 +117,8 @@ export function App() {
         title={modalConfig.title}
         description={modalConfig.description}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }
 

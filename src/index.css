@@ -5,87 +5,91 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* UI/UX Pro Max: 3-Layer Design Token Architecture */
+    --bnk-bg: #06080f;
+    --bnk-surface: #0b101d;
+    --bnk-surface-elevated: #11182b;
+    --bnk-border-subtle: rgba(255, 255, 255, 0.08);
+    --bnk-border-hover: rgba(255, 255, 255, 0.18);
+    --bnk-text-primary: #f8fafc;
+    --bnk-text-secondary: #cbd5e1;
+    --bnk-text-muted: #94a3b8;
+    --bnk-accent-cyan: #22d3ee;
+    --bnk-accent-amber: #f59e0b;
+    --bnk-accent-rose: #ec4899;
   }
   
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   
   body {
-    background-color: #05070f;
-    color: #e2e8f0;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bnk-bg);
+    color: var(--bnk-text-secondary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
     overflow-x: hidden;
+  }
+
+  /* Accessible focus ring across all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--bnk-accent-cyan);
+    outline-offset: 2px;
   }
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #05070f;
+  background: var(--bnk-bg);
 }
 
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
-  border-radius: 4px;
-  border: 1px solid rgba(0, 242, 254, 0.2);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
 
-/* Futuristic Neon & Glass Effects */
+/* Refined Editorial Surfaces (Unslop: Hairline borders, restrained depth) */
 .glass-panel {
-  background: rgba(12, 16, 34, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 16, 29, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--bnk-border-subtle);
 }
 
 .glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              background-color 0.28s ease;
 }
 
 .glass-panel-hover:hover {
-  background: rgba(17, 23, 46, 0.85);
-  border-color: rgba(0, 242, 254, 0.35);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px -10px rgba(0, 242, 254, 0.2);
+  background: rgba(17, 24, 43, 0.88);
+  border-color: var(--bnk-border-hover);
+  transform: translateY(-2px);
 }
 
-.neon-border-gradient {
-  position: relative;
-  border-radius: 1rem;
-}
-
-.neon-border-gradient::before {
-  content: '';
-  position: absolute;
-  inset: -1.5px;
-  background: linear-gradient(135deg, #00f2fe, #7928ca, #ff0080);
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0.75;
-  transition: opacity 0.3s ease;
-}
-
-.neon-border-gradient:hover::before {
-  opacity: 1;
-  filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.6));
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .text-gradient-cyan-magenta {
-  background: linear-gradient(135deg, #00f2fe 0%, #a855f7 50%, #ff0080 100%);
+  background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 55%, #f472b6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-gold {
-  background: linear-gradient(135deg, #ffd166 0%, #f5a623 50%, #ff7a00 100%);
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 60%, #d97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -96,24 +100,23 @@
   -webkit-text-fill-color: transparent;
 }
 
-/* Background Cosmic Grid */
+/* Subtle Architectural Grid */
 .bg-grid-pattern {
-  background-size: 40px 40px;
+  background-size: 48px 48px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 }
 
 .bg-radial-vignette {
-  background: radial-gradient(circle at 50% 50%, transparent 40%, #05070f 95%);
+  background: radial-gradient(circle at 50% 50%, transparent 45%, var(--bnk-bg) 96%);
 }
 
-/* Glowing Aura for Trishul & Emblem */
+/* Restrained Aura for Trishul & Emblem */
 .trishul-glow {
-  filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.7)) drop-shadow(0 0 30px rgba(255, 0, 128, 0.5));
+  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.28));
 }
 
 .spiritual-om {
   font-family: 'Tiro Devanagari Hindi', serif;
-  text-shadow: 0 0 20px rgba(245, 166, 35, 0.6);
 }

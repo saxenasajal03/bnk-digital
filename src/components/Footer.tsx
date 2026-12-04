@@ -155,10 +155,7 @@ export const Footer: React.FC = () => {
 
   return (
     <>
-      <footer id="contact" className="relative bg-[#05070f] pt-12 pb-10 text-slate-300 overflow-hidden">
-        {/* Horizontal Neon Gradient Line matching reference UI */}
-        <div className="w-full h-[2px] bg-gradient-to-r from-cyan-400 via-purple-600 to-pink-500 shadow-[0_0_15px_rgba(0,242,254,0.6)] mb-14" />
-
+      <footer id="contact" className="relative bg-[#06080f] pt-16 pb-10 text-slate-300 overflow-hidden border-t border-white/[0.08]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* 3 Column Layout matching Panel 3 */}
@@ -260,14 +257,14 @@ export const Footer: React.FC = () => {
               </ul>
             </div>
 
-            {/* Column 3: Lead Capture Form matching reference UI */}
+            {/* Column 3: Lead Capture Form */}
             <div className="md:col-span-5">
-              <div className="p-6 rounded-2xl bg-[#090d1c] border border-white/10 shadow-xl relative overflow-hidden">
-                <div className="flex items-center justify-between mb-3">
+              <div className="p-6 rounded-2xl bg-[#0b101d] border border-white/10 shadow-xl relative overflow-hidden">
+                <div className="flex items-center justify-between mb-3.5">
                   <h4 className="font-heading font-bold text-white text-sm">
                     Lead Capture Form
                   </h4>
-                  <span className="inline-flex items-center space-x-1 text-[10px] text-cyan-400 font-mono bg-cyan-950/40 px-2 py-0.5 rounded-full border border-cyan-800/40">
+                  <span className="inline-flex items-center space-x-1 text-[10px] text-cyan-300 font-medium bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/20">
                     <ShieldCheck className="w-3 h-3 text-cyan-400" />
                     <span>Zero Duplicacy Policy</span>
                   </span>
@@ -399,7 +396,7 @@ export const Footer: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-2.5 rounded-xl font-heading font-bold text-xs text-white bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 shadow-neon-cyan transition-all flex items-center justify-center space-x-1.5 disabled:opacity-60"
+                      className="w-full py-3 rounded-xl font-heading font-bold text-xs text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-60"
                     >
                       {isSubmitting ? (
                         <>

@@ -1,70 +1,80 @@
 import React, { useEffect, useState } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export const CosmicCursor: React.FC = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [trailing, setTrailing] = useState({ x: -100, y: -100 });
   const [isPointer, setIsPointer] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
 
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+
+  // Physics-driven spring for trailing ring (zero React re-renders per frame)
+  const springConfig = { damping: 28, stiffness: 320, mass: 0.4 };
+  const trailX = useSpring(cursorX, springConfig);
+  const trailY = useSpring(cursorY, springConfig);
+
   useEffect(() => {
-    // Detect touch device
     if (window.matchMedia('(pointer: coarse)').matches) {
       setIsTouch(true);
       return;
     }
 
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+      if (!isVisible) setIsVisible(true);
 
       const target = e.target as HTMLElement | null;
       if (target) {
-        const isClickable = 
-          target.tagName === 'BUTTON' || 
-          target.tagName === 'A' || 
-          target.closest('button') !== null || 
+        const clickable =
+          target.tagName === 'BUTTON' ||
+          target.tagName === 'A' ||
+          target.closest('button') !== null ||
           target.closest('a') !== null ||
           target.classList.contains('cursor-pointer');
-        setIsPointer(isClickable);
+        setIsPointer(clickable);
       }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    const handleMouseLeave = () => setIsVisible(false);
 
-    // Smooth trailing animation frame
-    let animId: number;
-    const animateTrailing = () => {
-      setTrailing((prev) => ({
-        x: prev.x + (position.x - prev.x) * 0.15,
-        y: prev.y + (position.y - prev.y) * 0.15,
-      }));
-      animId = requestAnimationFrame(animateTrailing);
-    };
-    animId = requestAnimationFrame(animateTrailing);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animId);
+      document.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [position.x, position.y]);
+  }, [cursorX, cursorY, isVisible]);
 
-  if (isTouch) return null;
+  if (isTouch || !isVisible) return null;
 
   return (
     <>
-      {/* Primary pointer dot */}
-      <div
-        className="fixed top-0 left-0 w-3 h-3 rounded-full bg-cyan-400 pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 mix-blend-screen shadow-[0_0_12px_rgba(0,242,254,0.9)] transition-transform duration-75"
+      <motion.div
+        className="fixed top-0 left-0 w-2 h-2 -ml-1 -mt-1 rounded-full bg-cyan-400 pointer-events-none z-50 mix-blend-screen"
         style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0) scale(${isPointer ? 1.6 : 1})`,
+          x: cursorX,
+          y: cursorY,
         }}
+        animate={{
+          scale: isPointer ? 1.5 : 1,
+        }}
+        transition={{ type: 'spring', stiffness: 450, damping: 25 }}
       />
 
-      {/* Trailing cosmic glow aura */}
-      <div
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-pink-500/70 pointer-events-none z-40 transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ease-out shadow-[0_0_20px_rgba(255,0,128,0.5)]"
+      <motion.div
+        className="fixed top-0 left-0 w-7 h-7 -ml-3.5 -mt-3.5 rounded-full border border-white/25 pointer-events-none z-40"
         style={{
-          transform: `translate3d(${trailing.x}px, ${trailing.y}px, 0) scale(${isPointer ? 1.8 : 1})`,
+          x: trailX,
+          y: trailY,
         }}
+        animate={{
+          scale: isPointer ? 1.45 : 1,
+          borderColor: isPointer ? 'rgba(34, 211, 238, 0.6)' : 'rgba(255, 255, 255, 0.22)',
+        }}
+        transition={{ type: 'spring', stiffness: 320, damping: 26 }}
       />
     </>
   );

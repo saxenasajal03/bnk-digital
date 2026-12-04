@@ -92,68 +92,62 @@ export const LeadershipSection: React.FC = () => {
   ];
 
   return (
-    <section id="leadership" className="relative py-24 sm:py-32 bg-[#05070f] overflow-hidden">
-      {/* Background ambient radial lights */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-[150px] pointer-events-none" />
-
+    <section id="leadership" className="relative py-24 sm:py-32 bg-[#06080f] overflow-hidden border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* ============================================================== */}
         {/* SECTION 1: LEADERSHIP TEAM */}
         {/* ============================================================== */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-cyan-300 text-xs font-medium tracking-wide mb-3">
             <Crown className="w-3.5 h-3.5" />
             <span>Executive Command</span>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-[-0.025em]">
             Meet Our Leadership Team
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">
+          <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
             Visionary leaders steering digital transformation and ethical growth from Lucknow to global horizons.
           </p>
         </div>
 
         {/* 5 Leadership Cards in a responsive 5-column grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-6 mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-24">
           {leadership.map((leader, idx) => (
             <motion.div
               key={leader.name}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="flex flex-col items-center text-center group cursor-pointer"
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -6 }}
+              className="flex flex-col items-center text-center group"
             >
-              {/* Portrait Frame with glowing border */}
-              <div className={`relative w-full aspect-[4/5] rounded-3xl overflow-hidden border-2 ${leader.neonBorder} bg-slate-900 mb-4 transition-all duration-300 group-hover:scale-105`}>
+              {/* Portrait Frame with refined hairline border */}
+              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 group-hover:border-cyan-400/50 bg-[#0b101d] mb-4 transition-colors duration-300 shadow-xl">
                 <img
                   src={leader.image}
                   alt={leader.name}
-                  className="w-full h-full object-cover object-top filter brightness-95 group-hover:brightness-105 transition-all duration-500"
+                  className="w-full h-full object-cover object-top filter brightness-95 group-hover:brightness-105 group-hover:scale-[1.03] transition-all duration-500"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-75 group-hover:opacity-50 transition-opacity" />
 
-                {/* Badge Tag */}
                 <div className="absolute bottom-3 left-3 right-3">
-                  <span className="inline-block px-2.5 py-1 rounded-xl text-[10px] font-bold bg-black/75 backdrop-blur-md text-white border border-white/20">
+                  <span className="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-black/80 backdrop-blur-md text-slate-100 border border-white/15">
                     {leader.tag}
                   </span>
                 </div>
               </div>
 
-              {/* Name & Role */}
-              <h3 className="font-heading font-bold text-base sm:text-lg text-white group-hover:text-cyan-400 transition-colors">
+              <h3 className="font-heading font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition-colors">
                 {leader.name}
               </h3>
-              <p className="text-xs text-cyan-300 font-semibold mt-0.5">
+              <p className="text-xs text-cyan-400 font-medium mt-0.5">
                 {leader.role}
               </p>
-              <p className="text-[11px] text-slate-500 mt-1 leading-tight px-1">
+              <p className="text-[11px] text-slate-400 mt-1.5 leading-snug px-1">
                 {leader.department}
               </p>
             </motion.div>
@@ -163,8 +157,8 @@ export const LeadershipSection: React.FC = () => {
         {/* ============================================================== */}
         {/* SECTION 2: CORE TEAM */}
         {/* ============================================================== */}
-        <div className="text-center mb-14 pt-8 border-t border-white/10">
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-2xl mx-auto mb-14 pt-12 border-t border-white/[0.08]">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-amber-300 text-xs font-medium tracking-wide mb-3">
             <Users className="w-3.5 h-3.5" />
             <span>Creative Execution Foundry</span>
           </div>
@@ -172,45 +166,46 @@ export const LeadershipSection: React.FC = () => {
           <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
             Core Team
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">
+          <p className="mt-2.5 text-sm text-slate-400 leading-relaxed">
             High-energy specialists delivering daily creative impact, short-form viral cuts, and targeted marketing campaigns.
           </p>
         </div>
 
         {/* 3 Core Team Cards in a responsive row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto mb-24">
-          {coreTeam.map((member) => (
+          {coreTeam.map((member, idx) => (
             <motion.div
               key={member.name}
-              whileHover={{ y: -8 }}
-              className="flex flex-col items-center text-center group cursor-pointer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -6 }}
+              className="flex flex-col items-center text-center group"
             >
-              {/* Portrait Frame with glowing border */}
-              <div className={`relative w-full aspect-[4/5] rounded-3xl overflow-hidden border-2 ${member.neonBorder} bg-slate-900 mb-4 transition-all duration-300 group-hover:scale-105`}>
+              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 group-hover:border-amber-400/50 bg-[#0b101d] mb-4 transition-colors duration-300 shadow-xl">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="w-full h-full object-cover object-top filter brightness-95 group-hover:brightness-105 transition-all duration-500"
+                  className="w-full h-full object-cover object-top filter brightness-95 group-hover:brightness-105 group-hover:scale-[1.03] transition-all duration-500"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-75 group-hover:opacity-50 transition-opacity" />
 
-                {/* Badge Tag */}
                 <div className="absolute bottom-3 left-3 right-3">
-                  <span className="inline-block px-2.5 py-1 rounded-xl text-[10px] font-bold bg-black/75 backdrop-blur-md text-white border border-white/20">
+                  <span className="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-black/80 backdrop-blur-md text-slate-100 border border-white/15">
                     {member.tag}
                   </span>
                 </div>
               </div>
 
-              {/* Name & Role */}
-              <h3 className="font-heading font-bold text-base sm:text-lg text-white group-hover:text-pink-400 transition-colors">
+              <h3 className="font-heading font-bold text-base sm:text-lg text-white group-hover:text-amber-300 transition-colors">
                 {member.name}
               </h3>
-              <p className="text-xs text-pink-300 font-semibold mt-0.5">
+              <p className="text-xs text-amber-400 font-medium mt-0.5">
                 {member.role}
               </p>
-              <p className="text-[11px] text-slate-500 mt-1 leading-tight px-1">
+              <p className="text-[11px] text-slate-400 mt-1.5 leading-snug px-1">
                 {member.department}
               </p>
             </motion.div>
@@ -220,9 +215,9 @@ export const LeadershipSection: React.FC = () => {
         {/* ============================================================== */}
         {/* SECTION 3: OUR DIGITAL FAMILY */}
         {/* ============================================================== */}
-        <div className="text-center pt-8 border-t border-white/10">
-          <div className="inline-flex items-center space-x-1.5 text-xs text-amber-300 font-devanagari mb-2">
-            <span>ੴ || जय बाबा नीब करोरी ||</span>
+        <div className="text-center pt-12 border-t border-white/[0.08]">
+          <div className="text-xs text-amber-300/90 font-devanagari mb-2">
+            ॥ जय बाबा नीब करोरी ॥
           </div>
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-8">
             Our Digital Family
@@ -230,18 +225,18 @@ export const LeadershipSection: React.FC = () => {
 
           <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-8">
             {allMembers.map((member) => (
-              <div key={member.name} className="flex flex-col items-center text-center group cursor-pointer">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-cyan-400 via-purple-600 to-pink-500 mb-2 group-hover:shadow-neon-cyan transition-all duration-300 group-hover:scale-110">
+              <div key={member.name} className="flex flex-col items-center text-center group">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full p-0.5 border border-white/20 group-hover:border-cyan-400/70 mb-2 transition-all duration-300 group-hover:scale-105 bg-[#0b101d]">
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-full rounded-full object-cover object-top bg-slate-900"
+                    className="w-full h-full rounded-full object-cover object-top"
                   />
                 </div>
-                <span className="font-heading font-bold text-xs sm:text-sm text-slate-200 group-hover:text-cyan-300 transition-colors">
+                <span className="font-heading font-semibold text-xs sm:text-sm text-slate-200 group-hover:text-cyan-300 transition-colors">
                   {member.name}
                 </span>
-                <span className="text-[10px] text-slate-400 max-w-[120px] truncate">
+                <span className="text-[10px] text-slate-400 max-w-[125px] truncate">
                   {member.role}
                 </span>
               </div>

@@ -214,73 +214,81 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
   };
 
   return (
-    <section id="services" className="relative py-24 sm:py-32 bg-[#05070f] overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-cyan-500/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-pink-500/15 rounded-full blur-[140px] pointer-events-none" />
-
+    <section id="services" className="relative py-24 sm:py-32 bg-[#06080f] overflow-hidden border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Heading matching reference UI */}
-        <div className="text-center mb-16">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
-            The 8 Powerful Digital Services
+        {/* Section Heading */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-cyan-300 text-xs font-medium tracking-wide mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Full-Stack Digital Capabilities</span>
+          </div>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-[-0.025em]">
+            The 8 Core Digital Services
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
-            Everything you need to build, scale, and command market presence online.
+          <p className="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+            Everything you need to build, scale, and command lasting market presence online.
           </p>
         </div>
 
-        {/* 2-Column Bento Grid matching Panel 2 from the user reference */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        {/* Refined 2-Column Editorial Service Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {servicesList.map((service) => {
             const LeftIcon = service.leftIcon;
             const RightIcon = service.rightIcon;
+            const isCyanAccent = service.number % 2 === 1;
 
             return (
               <motion.div
                 key={service.number}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: ((service.number - 1) % 2) * 0.15 }}
-                whileHover={{ y: -6, scale: 1.01 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: ((service.number - 1) % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -4 }}
                 onClick={() => handleCardClick(service)}
-                className={`cursor-pointer rounded-3xl p-6 sm:p-8 bg-[#090d1c]/90 border-2 ${service.borderColor} ${service.glowColor} ${service.neonClass} transition-all duration-300 flex flex-col justify-between relative overflow-hidden`}
+                className="group cursor-pointer rounded-2xl p-6 sm:p-7 bg-[#0b101d]/90 border border-white/10 hover:border-white/25 transition-all duration-200 flex flex-col justify-between relative overflow-hidden"
               >
-                {/* Top Row: Numbered Badge on Left & Icons */}
-                <div className="flex items-center justify-between mb-5">
-                  <div className="flex items-center space-x-3">
-                    {/* Number Badge [ 1 ] */}
-                    <div className="w-10 h-10 rounded-xl bg-slate-900 border border-white/20 flex items-center justify-center font-heading font-black text-lg text-white">
-                      {service.number}
-                    </div>
-                    {/* Left Icon */}
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${service.iconBg}`}>
-                      <LeftIcon className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  {/* Right Icon */}
-                  <div className="text-slate-400">
-                    <RightIcon className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* Service Title & Tagline */}
                 <div>
-                  <h3 className="font-heading text-xl sm:text-2xl font-bold text-white mb-1">
+                  {/* Top Row: Tabular Number & Crisp Vector Icon */}
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="flex items-center space-x-3">
+                      <span className="font-heading font-bold text-xs text-slate-400 tabular-nums px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10">
+                        {String(service.number).padStart(2, '0')}
+                      </span>
+                      <div
+                        className={`w-9 h-9 rounded-lg flex items-center justify-center border ${
+                          isCyanAccent
+                            ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/25'
+                            : 'bg-amber-500/10 text-amber-400 border-amber-500/25'
+                        }`}
+                      >
+                        <LeftIcon className="w-4 h-4" />
+                      </div>
+                    </div>
+
+                    <div className="text-slate-500 group-hover:text-white transition-colors">
+                      <RightIcon className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  {/* Service Title & Tagline */}
+                  <h3 className="font-heading text-xl font-bold text-white tracking-tight mb-1 group-hover:text-cyan-300 transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-xs text-slate-400 italic mb-4">
+                  <p className="text-xs text-slate-400 mb-5">
                     {service.tagline}
                   </p>
 
-                  {/* Bulleted Points */}
-                  <ul className="space-y-2 mb-6">
+                  {/* Deliverables */}
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mb-6">
                     {service.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-center space-x-2 text-xs sm:text-sm text-slate-300">
-                        <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+                      <li key={idx} className="flex items-center space-x-2 text-xs text-slate-300">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isCyanAccent ? 'bg-cyan-400' : 'bg-amber-400'
+                          }`}
+                        />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -288,9 +296,11 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                 </div>
 
                 {/* Bottom Action Note */}
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-medium">
-                  <span>Click to view strategy details</span>
-                  <span className="text-cyan-400 font-bold">Details →</span>
+                <div className="pt-3.5 border-t border-white/[0.07] flex items-center justify-between text-xs text-slate-400 font-medium">
+                  <span>View strategy &amp; deliverables</span>
+                  <span className="text-cyan-400 font-semibold group-hover:translate-x-0.5 transition-transform">
+                    Details &rarr;
+                  </span>
                 </div>
               </motion.div>
             );
@@ -304,31 +314,33 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
         {selectedService && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-xl rounded-3xl p-6 sm:p-8 bg-[#0c1022] border-2 border-cyan-400 shadow-neon-cyan overflow-hidden"
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.2 }}
+              className="relative w-full max-w-xl rounded-2xl p-6 sm:p-8 bg-[#0b101d] border border-white/15 shadow-2xl overflow-hidden"
             >
               <button
                 onClick={() => {
                   playFuturisticClick();
                   setSelectedService(null);
                 }}
-                className="absolute top-4 right-4 p-2 rounded-full bg-slate-800 text-slate-400 hover:text-white"
+                className="absolute top-4 right-4 p-2 rounded-lg bg-white/[0.05] text-slate-400 hover:text-white transition-colors"
+                aria-label="Close modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
 
-              <div className="flex items-center space-x-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
-                  SERVICE #{selectedService.number}
+              <div className="flex items-center space-x-2 mb-3">
+                <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 tabular-nums">
+                  SERVICE {String(selectedService.number).padStart(2, '0')}
                 </span>
               </div>
 
-              <h3 className="font-heading text-2xl font-bold text-white mb-1">
+              <h3 className="font-heading text-2xl font-bold text-white tracking-tight mb-1">
                 {selectedService.title}
               </h3>
-              <p className="text-xs text-cyan-300 font-semibold mb-4">
+              <p className="text-xs text-cyan-300 font-medium mb-4">
                 {selectedService.tagline}
               </p>
 
@@ -336,24 +348,24 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                 {selectedService.description}
               </p>
 
-              <div className="p-4 rounded-2xl bg-black/40 border border-white/10 mb-6">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                  Included Execution Deliverables:
+              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] mb-6">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
+                  Included Execution Deliverables
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {selectedService.features.map((feat, i) => (
                     <div key={i} className="flex items-center space-x-2 text-xs text-slate-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                       <span>{feat}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 <button
                   onClick={() => handleBookService(selectedService.title)}
-                  className="flex-1 py-3 px-6 rounded-2xl font-bold text-xs bg-gradient-to-r from-cyan-400 via-purple-600 to-pink-500 text-white shadow-neon-cyan"
+                  className="flex-1 py-3 px-5 rounded-xl font-heading font-bold text-xs bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition-colors"
                 >
                   Inquire For This Service
                 </button>
@@ -361,7 +373,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                   href={`https://wa.me/917235836153?text=Hello%20BNK%20Digital,%20I%20am%20interested%20in%20${encodeURIComponent(selectedService.title)}.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3 px-5 rounded-2xl font-bold text-xs bg-emerald-600/30 border border-emerald-500 text-emerald-300 hover:bg-emerald-600/50 flex items-center justify-center"
+                  className="py-3 px-5 rounded-xl font-semibold text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 flex items-center justify-center transition-colors"
                 >
                   WhatsApp
                 </a>
